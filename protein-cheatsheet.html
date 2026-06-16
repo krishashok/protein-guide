@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Indian Protein Cheatsheet — Masala Body</title>
+<meta name="description" content="Everyday Indian protein portions you can actually picture. Tap to count, see your daily total.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:      #fbf1d8;
+    --paper-2:    #f7e8c4;
+    --ink:        #211a10;
+    --ink-soft:   #5c5343;
+    --line:       #d9c69a;
+    --grid:       rgba(170, 140, 70, 0.18);
+
+    --turmeric:   #f2a900;
+    --turmeric-d: #d68f00;
+    --chilli:     #d7261e;
+    --curry:      #3f8f4f;
+    --indigo:     #355a9e;
+
+    --card:       #fffaf0;
+    --shadow:     6px 6px 0 rgba(33, 26, 16, 0.14);
+    --shadow-sm:  3px 3px 0 rgba(33, 26, 16, 0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Work Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 40px 16px 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    -webkit-font-smoothing: antialiased;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+
+  /* ---------- Masthead ---------- */
+  header {
+    text-align: center;
+    max-width: 760px;
+    width: 100%;
+    background: var(--turmeric);
+    border: 3px solid var(--ink);
+    border-radius: 4px;
+    padding: 28px 26px 24px;
+    box-shadow: var(--shadow);
+  }
+  .kicker {
+    font-family: "Space Mono", monospace;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-size: 0.66rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    display: inline-block;
+    padding: 4px 12px 3px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-family: "Fraunces", serif;
+    font-weight: 900;
+    font-size: clamp(1.8rem, 5.5vw, 2.8rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  header h1 .em { font-style: italic; font-weight: 500; }
+  header p.sub {
+    font-family: "Space Mono", monospace;
+    color: var(--ink);
+    margin-top: 14px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  /* ---------- Sheets ---------- */
+  .wrap { width: 100%; max-width: 760px; }
+
+  .sheet {
+    position: relative;
+    background: var(--card);
+    border: 3px solid var(--ink);
+    border-radius: 5px;
+    box-shadow: var(--shadow);
+    margin-top: 36px;
+    padding: 26px 22px 16px;
+  }
+  .sheet::before {
+    content: "";
+    position: absolute;
+    top: -3px; left: 26px;
+    width: 64px; height: 8px;
+    border: 3px solid var(--ink);
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+  }
+  .sheet.animal::before { background: var(--chilli); }
+  .sheet.plant::before  { background: var(--curry); }
+
+  .sheet-label {
+    font-family: "Space Mono", monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-soft);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .sheet-label::before { content: "▸ "; color: var(--turmeric-d); }
+  .sheet h2 {
+    font-family: "Fraunces", serif;
+    font-weight: 900;
+    font-size: clamp(1.4rem, 3.6vw, 1.8rem);
+    letter-spacing: -0.015em;
+    margin-bottom: 16px;
+  }
+
+  /* ---------- Rows ---------- */
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 4px;
+    border-top: 2px dashed var(--line);
+  }
+  .row:first-of-type { border-top: none; }
+  .row.active { background: rgba(242,169,0,.10); border-radius: 4px; }
+
+  .food { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .food .emoji { font-size: 1.4rem; flex-shrink: 0; line-height: 1; }
+  .food .name {
+    font-weight: 600; font-size: 1rem; line-height: 1.2;
+  }
+  .food .portion {
+    font-family: "Space Mono", monospace;
+    font-size: 0.72rem; color: var(--ink-soft); margin-top: 3px;
+  }
+
+  .per {
+    font-family: "Fraunces", serif;
+    font-weight: 900;
+    font-size: 1.05rem;
+    color: var(--ink);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .per small {
+    display: block;
+    font-family: "Space Mono", monospace;
+    font-weight: 400; font-size: 0.62rem;
+    color: var(--ink-soft); letter-spacing: 0.04em;
+  }
+
+  /* ---------- Stepper ---------- */
+  .stepper { display: flex; align-items: center; gap: 0; }
+  .stepper button {
+    width: 34px; height: 34px;
+    border: 2px solid var(--ink);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .1s ease;
+    box-shadow: var(--shadow-sm);
+  }
+  .stepper button:hover { background: var(--paper-2); }
+  .stepper button:active { transform: translate(1px,1px); box-shadow: 1px 1px 0 rgba(33,26,16,.2); }
+  .stepper button.minus { border-radius: 4px 0 0 4px; }
+  .stepper button.plus  { border-radius: 0 4px 4px 0; border-left: none; background: var(--turmeric); }
+  .stepper button.plus:hover { background: var(--turmeric-d); }
+  .stepper .count {
+    width: 40px; height: 34px;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Space Mono", monospace;
+    font-weight: 700; font-size: 1rem;
+    background: var(--paper);
+  }
+
+  /* ---------- Sticky total bar ---------- */
+  .totalbar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 3px solid var(--turmeric);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    z-index: 50;
+    box-shadow: 0 -4px 20px rgba(0,0,0,.18);
+  }
+  .totalbar .inner {
+    max-width: 760px; width: 100%; margin: 0 auto;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .bigtotal { display: flex; align-items: baseline; gap: 8px; }
+  .bigtotal .num {
+    font-family: "Fraunces", serif;
+    font-weight: 900;
+    font-size: 2.1rem;
+    line-height: 1;
+    color: var(--turmeric);
+  }
+  .bigtotal .unit {
+    font-family: "Space Mono", monospace;
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--paper);
+  }
+  .bigtotal .items {
+    font-family: "Space Mono", monospace;
+    font-size: 0.7rem; color: #c9bfa6; margin-left: 4px;
+  }
+
+  .progress-wrap { flex: 1; min-width: 160px; }
+  .progress-top {
+    display: flex; justify-content: space-between;
+    font-family: "Space Mono", monospace; font-size: 0.66rem;
+    color: #c9bfa6; margin-bottom: 4px;
+  }
+  .goal-step { display: inline-flex; align-items: center; gap: 6px; }
+  .goal-step button {
+    width: 18px; height: 18px; line-height: 1;
+    border: 1px solid #c9bfa6; background: transparent; color: var(--paper);
+    border-radius: 3px; cursor: pointer; font-size: 0.8rem;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .goal-step button:hover { background: #3a3122; }
+  .bar {
+    height: 12px;
+    background: #3a3122;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar .fill {
+    height: 100%; width: 0%;
+    background: var(--turmeric);
+    border-radius: 999px;
+    transition: width .25s ease, background .25s ease;
+  }
+  .bar .fill.met { background: var(--curry); }
+
+  .reset {
+    font-family: "Space Mono", monospace;
+    font-size: 0.72rem; font-weight: 700;
+    background: transparent; color: var(--paper);
+    border: 2px solid #5c5343; border-radius: 4px;
+    padding: 8px 14px; cursor: pointer;
+    transition: all .12s ease;
+  }
+  .reset:hover { border-color: var(--chilli); color: #ff8a82; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    margin-top: 34px;
+    color: var(--ink-soft);
+    font-family: "Space Mono", monospace;
+    font-size: 0.72rem;
+    text-align: center;
+    max-width: 600px;
+    line-height: 1.7;
+    border-top: 2px dashed var(--line);
+    padding-top: 18px;
+  }
+  footer .stamp {
+    display: inline-block;
+    border: 2px solid var(--chilli);
+    color: var(--chilli);
+    transform: rotate(-3deg);
+    padding: 3px 10px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 560px) {
+    .row { grid-template-columns: 1fr auto; grid-template-areas: "food per" "food stepper"; row-gap: 8px; }
+    .food { grid-area: food; }
+    .per  { grid-area: per; }
+    .stepper { grid-area: stepper; justify-self: end; }
+    .bigtotal .num { font-size: 1.7rem; }
+    .totalbar { padding: 10px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="kicker">Masala Body</span>
+  <h1>The Everyday Indian<br>Protein <span class="em">Cheatsheet</span></h1>
+  <p class="sub">Portions you can actually picture. Tap to count your day's protein.</p>
+</header>
+
+<div class="wrap" id="wrap"></div>
+
+<footer>
+  <span class="stamp">IMPORTANT</span><br>
+  Rough ready-reckoner values for everyday tracking, not lab-exact figures.<br>
+  Portions assume typical home servings — your bowl may differ.
+</footer>
+
+<div class="totalbar">
+  <div class="inner">
+    <div class="bigtotal">
+      <span class="num" id="total">0</span>
+      <span class="unit">g protein</span>
+      <span class="items" id="items"></span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span>Daily goal:
+          <span class="goal-step">
+            <button onclick="changeGoal(-5)">−</button>
+            <b id="goalLabel">60</b>g
+            <button onclick="changeGoal(5)">+</button>
+          </span>
+        </span>
+        <span id="pct">0%</span>
+      </div>
+      <div class="bar"><div class="fill" id="fill"></div></div>
+    </div>
+    <button class="reset" onclick="resetAll()">⟲ Reset</button>
+  </div>
+</div>
+
+<script>
+const DATA = [
+  {
+    key: "animal", label: "Source", title: "Animal Protein",
+    items: [
+      { emoji: "🍗", name: "Chicken / Mutton / Beef / Pork", portion: "Tikka-size piece", p: 8 },
+      { emoji: "🐟", name: "Fish", portion: "Similar size to a chicken piece", p: 6 },
+      { emoji: "🥚", name: "Egg", portion: "1 whole egg", p: 6 },
+      { emoji: "🧀", name: "Paneer", portion: "Roughly 1-inch cube", p: 4 },
+      { emoji: "🥛", name: "Curd / Dahi / Yoghurt", portion: "1 regular serving", p: 3 },
+      { emoji: "🥤", name: "Whey Protein", portion: "1 standard scoop", p: 25 }
+    ]
+  },
+  {
+    key: "plant", label: "Source", title: "Plant Protein",
+    items: [
+      { emoji: "🫘", name: "Cooked Chana / Rajma", portion: "1 regular side-dish cup", p: 6 },
+      { emoji: "🍲", name: "Chana / Rajma / Dal — gravy", portion: "1 regular side-dish cup", p: 4 },
+      { emoji: "🧈", name: "Tofu", portion: "1-inch cube", p: 4 },
+      { emoji: "🍚", name: "Rice or Millet", portion: "Regular South-Indian meal portion", p: 5 },
+      { emoji: "🫓", name: "Chapathi or Bread", portion: "1 chapathi / 1 slice", p: 2 },
+      { emoji: "🥣", name: "Rava / Sooji Upma", portion: "Normal breakfast portion", p: 5 },
+      { emoji: "🥞", name: "Homemade Idli or Dosa", portion: "1 piece", p: 2 },
+      { emoji: "⚪", name: "Homemade Idli — better Urad:Rice ratio", portion: "1 piece", p: 3 },
+      { emoji: "🥦", name: "Vegetable side dish", portion: "1 regular side-dish cup", p: 2 },
+      { emoji: "🥤", name: "Plant Protein Isolate", portion: "1 standard scoop", p: 25 }
+    ]
+  }
+];
+
+let goal = 60;
+const counts = {};       // id -> count
+const wrap = document.getElementById("wrap");
+
+function id(s, i) { return s + "-" + i; }
+
+function build() {
+  wrap.innerHTML = DATA.map(sec => `
+    <section class="sheet ${sec.key}">
+      <div class="sheet-label">${sec.label}</div>
+      <h2>${sec.title}</h2>
+      ${sec.items.map((it, i) => {
+        const rid = id(sec.key, i);
+        counts[rid] = counts[rid] || 0;
+        return `
+        <div class="row" id="row-${rid}">
+          <div class="food">
+            <span class="emoji">${it.emoji}</span>
+            <div>
+              <div class="name">${it.name}</div>
+              <div class="portion">${it.portion}</div>
+            </div>
+          </div>
+          <div class="per">${it.p}g<small>per unit</small></div>
+          <div class="stepper">
+            <button class="minus" onclick="step('${rid}',-1)" aria-label="decrease">−</button>
+            <span class="count" id="c-${rid}">0</span>
+            <button class="plus" onclick="step('${rid}',1)" aria-label="increase">+</button>
+          </div>
+        </div>`;
+      }).join("")}
+    </section>
+  `).join("");
+}
+
+function protein(rid) {
+  const [k, i] = rid.split("-");
+  const sec = DATA.find(s => s.key === k);
+  return sec.items[+i].p;
+}
+
+function step(rid, d) {
+  counts[rid] = Math.max(0, (counts[rid] || 0) + d);
+  document.getElementById("c-" + rid).textContent = counts[rid];
+  document.getElementById("row-" + rid).classList.toggle("active", counts[rid] > 0);
+  update();
+}
+
+function changeGoal(d) {
+  goal = Math.max(5, goal + d);
+  document.getElementById("goalLabel").textContent = goal;
+  update();
+}
+
+function resetAll() {
+  Object.keys(counts).forEach(k => {
+    counts[k] = 0;
+    const c = document.getElementById("c-" + k);
+    if (c) c.textContent = "0";
+    const r = document.getElementById("row-" + k);
+    if (r) r.classList.remove("active");
+  });
+  update();
+}
+
+function update() {
+  let total = 0, items = 0;
+  for (const rid in counts) {
+    const c = counts[rid];
+    if (c > 0) { total += c * protein(rid); items += c; }
+  }
+  document.getElementById("total").textContent = total;
+  document.getElementById("items").textContent = items ? `· ${items} item${items > 1 ? "s" : ""}` : "";
+  const pct = Math.min(100, Math.round((total / goal) * 100));
+  document.getElementById("pct").textContent = pct + "%";
+  const fill = document.getElementById("fill");
+  fill.style.width = pct + "%";
+  fill.classList.toggle("met", total >= goal);
+}
+
+build();
+update();
+</script>
+</body>
+</html>
